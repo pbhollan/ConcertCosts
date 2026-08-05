@@ -1,4 +1,4 @@
-import { ConcertCard } from "@/components/ConcertCard";
+import { ConcertList } from "@/components/ConcertList";
 import { EmptyState } from "@/components/EmptyState";
 import { createClient } from "@/lib/supabase/server";
 
@@ -25,11 +25,7 @@ export default async function MyConcertsPage() {
       {!concerts || concerts.length === 0 ? (
         <EmptyState />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {concerts.map((concert) => (
-            <ConcertCard key={concert.id} concert={concert} />
-          ))}
-        </div>
+        <ConcertList concerts={concerts} />
       )}
     </div>
   );

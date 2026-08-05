@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { DashboardCharts } from "@/components/DashboardCharts";
 import { EmptyState } from "@/components/EmptyState";
+import { ExportConcertsButton } from "@/components/ExportConcertsButton";
 import { StatCard } from "@/components/StatCard";
 import { createClient } from "@/lib/supabase/server";
 import { formatCurrency, getDashboardStats } from "@/lib/concert-utils";
@@ -29,11 +30,14 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-        <p className="text-base-content/70 mt-1">
-          A quick look at your concert spending and fun ratings.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Dashboard</h1>
+          <p className="text-base-content/70 mt-1">
+            A quick look at your concert spending and fun ratings.
+          </p>
+        </div>
+        <ExportConcertsButton concerts={concerts ?? []} />
       </div>
 
       {!stats ? (
